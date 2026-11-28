@@ -8,11 +8,17 @@ PromptGuard reads a document, e-mail or web page *before* an AI assistant does, 
 
 ## Run it
 
+Use Python 3.13 (the version pinned for deployment). On Windows:
+
 ```bash
-pip install -r requirements.txt      # Python 3.10 or newer
-python app.py                        # or ./run.sh (Linux/macOS), run.bat (Windows)
+py -3.13 -m venv .venv
+.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python app.py
 # open http://127.0.0.1:5000
 ```
+
+On macOS/Linux, create and activate `.venv` with `python3 -m venv .venv` and `source .venv/bin/activate`, then install requirements and run `python app.py`. Windows users can also run `run.bat` after installing dependencies. The public demo is at [promptgaurd-2.onrender.com](https://promptgaurd-2.onrender.com); select **OS Lab** or open [/os-lab](https://promptgaurd-2.onrender.com/os-lab).
 
 The server binds to `127.0.0.1` only. A trained model is included (`models/promptguard.joblib`). To rebuild the dataset, retrain and re-run every experiment (this can take several minutes):
 
@@ -41,7 +47,7 @@ Pages: Landing, Dashboard (Overview, New Scan, Scan History, Detection Analytics
 
 ## OSXplore OS Lab
 
-Open **OS Lab** from the landing page or the app sidebar (`/os-lab`) for ten interactive operating-systems lessons: CPU scheduling (FCFS, SJF, Round Robin, Priority), memory allocation (first/best/worst fit), Banker’s deadlock safety, a sandboxed Linux-style shell, disk scheduling (FCFS, SSTF, SCAN, C-SCAN, LOOK), FIFO/LRU/Optimal page replacement, a live CPU/RAM/process monitor, a persistent browser-local virtual file system, synchronization scenarios, and virtual-address/TLB translation. Inputs can be edited and each simulator displays its calculations and results. The shell never executes host commands or reads host files. The monitor reads the machine running the Flask server and requires `psutil` (included in `requirements.txt`); it is disabled in public demo mode.
+Open **OS Lab** from the landing page or the app sidebar (`/os-lab`) for ten interactive operating-systems lessons: CPU scheduling (FCFS, SJF, Round Robin, Priority), memory allocation (first/best/worst fit), paging and segmentation, Banker’s deadlock safety, a sandboxed Linux-style shell, disk scheduling (FCFS, SSTF, SCAN, C-SCAN, LOOK), FIFO/LRU/Optimal page replacement, a live CPU/RAM/process monitor, a persistent browser-local virtual file system, synchronization scenarios, and virtual-address/TLB translation. Inputs can be edited and each simulator displays its calculations and results. The shell never executes host commands or reads host files. The monitor reads the machine running the Flask server and requires `psutil` (included in `requirements.txt`); it is disabled in public demo mode.
 
 Run the app locally with the instructions above, then select **OS Lab**. The file-system simulator saves its virtual files in browser local storage. The process monitor is a read-only snapshot of the server machine, not a remote visitor’s device.
 
