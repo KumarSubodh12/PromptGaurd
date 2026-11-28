@@ -8,7 +8,6 @@
       <a href="#top">Home</a>
       <a href="#how">How It Works</a>
       <a href="{{ url_for('research') }}">Research</a>
-      <a href="{{ url_for('os_lab') }}">OS Lab</a>
       <a href="#about">About</a>
       {% if public_demo %}<a class="btn btn-primary btn-sm" href="{{ url_for('new_scan') }}">Try a scan</a>{% else %}<a class="btn btn-primary btn-sm" href="{{ url_for('dashboard') }}">Dashboard</a>{% endif %}
     </nav>
@@ -23,7 +22,7 @@
         <p class="lede">Analyse external content, detect indirect prompt injection attempts and understand potential AI security risks before content reaches your AI system.</p>
         <div class="actions">
           <a class="btn btn-primary btn-lg" href="{{ url_for('new_scan') }}">Start Security Scan</a>
-          <a class="btn btn-secondary btn-lg" href="{{ url_for('os_lab') }}">Explore OS Lab ↗</a>
+          <a class="btn btn-secondary btn-lg" href="#how">Explore How It Works</a>
         </div>
       </div>
 

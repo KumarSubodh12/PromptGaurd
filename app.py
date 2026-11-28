@@ -14,7 +14,6 @@ from __future__ import annotations
 import argparse
 import json
 import os
-import posixpath
 import re
 import sys
 import threading
@@ -211,64 +210,6 @@ def create_app(db_path: str | Path | None = None, models: Models | None = None, 
     def dashboard():
         demo_off()
         return page("dashboard.html", "overview", "Overview")
-
-    @app.get("/os-lab")
-    def os_lab():
-        return page("os_lab.html", "oslab", "OS Lab · OSXplore")
-
-    @app.get("/api/os/monitor")
-    def os_monitor():
-        demo_off()
-        try:
-            import psutil
-            processes=[{"pid": p.info["pid"], "name": p.info["name"] or "Unknown", "cpu": round(p.info.get("cpu_percent") or 0, 1), "memory": round(p.info.get("memory_percent") or 0, 2)}
-                       for p in psutil.process_iter(["pid", "name", "cpu_percent", "memory_percent"], ad_value=0)]
-            processes.sort(key=lambda p: (p["memory"], p["cpu"]), reverse=True)
-            return jsonify(cpu=psutil.cpu_percent(interval=0.15), memory=psutil.virtual_memory()._asdict(), processes=processes[:12])
-        except ImportError:
-            return jsonify(error="Install requirements.txt to enable the live system monitor."), 503
-
-    @app.post("/api/os/shell")
-    def os_shell():
-        rate_limit = limited("other")
-        if rate_limit:
-            return rate_limit
-        body = request.get_json(silent=True) or {}
-        command = str(body.get("command", "")).strip()
-        fs = body.get("files", {})
-        cwd = str(body.get("cwd", "/home/student"))
-        dirs = set(body.get("dirs", ["/", "/home", "/home/student", "/home/student/docs", "/home/student/projects"]))
-        if len(command) > 500 or not isinstance(fs, dict) or len(fs) > 200:
-            return jsonify(error="Virtual shell input exceeds its size limit."), 413
-        parts = command.split()
-        if not parts:
-            return jsonify(output="")
-        cmd, args = parts[0], parts[1:]
-        if cmd == "pwd": out = cwd
-        elif cmd == "help": out = "Commands: help, pwd, ls, cd, mkdir, touch, cat, write, rm, clear\nVirtual sandbox only; host files are never accessed."
-        elif cmd == "ls": out = "  ".join(sorted([k.rsplit("/",1)[-1] for k in fs if k.startswith(cwd.rstrip("/") + "/")] + [d.rsplit("/",1)[-1] + "/" for d in dirs if d.rpartition("/")[0] == cwd])) or "(empty directory)"
-        elif cmd == "cd":
-            target = posixpath.normpath(posixpath.join(cwd, args[0])) if args else "/home/student"
-            if target not in dirs: return jsonify(output=f"cd: no such directory: {target}", cwd=cwd, files=fs, dirs=sorted(dirs))
-            cwd = target
-            out = ""
-        elif cmd == "mkdir":
-            target = cwd.rstrip("/") + "/" + (args[-1] if args else "")
-            if not args: out = "mkdir: missing name"
-            else: dirs.add(target); out = ""
-        elif cmd == "touch":
-            if not args: out="touch: missing file name"
-            else: fs[cwd.rstrip("/") + "/" + args[0]] = fs.get(cwd.rstrip("/") + "/" + args[0], ""); out=""
-        elif cmd == "write":
-            if len(args) < 2: out="Usage: write <file> <text>"
-            else: fs[cwd.rstrip("/") + "/" + args[0]] = " ".join(args[1:]); out=""
-        elif cmd == "cat": out = fs.get(cwd.rstrip("/") + "/" + (args[0] if args else ""), "cat: file not found")
-        elif cmd == "rm":
-            key = cwd.rstrip("/") + "/" + (args[-1] if args else "")
-            out = "" if fs.pop(key, None) is not None else "rm: file not found"
-        elif cmd == "clear": out="__CLEAR__"
-        else: out=f"{cmd}: command unavailable in the safe virtual shell. Type help."
-        return jsonify(output=out, cwd=cwd, files=fs, dirs=sorted(dirs))
 
     @app.get("/scan")
     def new_scan():
