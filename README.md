@@ -39,6 +39,12 @@ The Research Evaluation page and the dashboard read `models/evaluation.json`, so
 
 Pages: Landing, Dashboard (Overview, New Scan, Scan History, Detection Analytics, Research Evaluation, Settings), New Scan, Results, History (with compare and delete), Research. Scan history lives in SQLite (`instance/`).
 
+## OSXplore OS Lab
+
+Open **OS Lab** from the landing page or the app sidebar (`/os-lab`) for ten interactive operating-systems lessons: CPU scheduling (FCFS, SJF, Round Robin, Priority), memory allocation (first/best/worst fit), Banker’s deadlock safety, a sandboxed Linux-style shell, disk scheduling (FCFS, SSTF, SCAN, C-SCAN, LOOK), FIFO/LRU/Optimal page replacement, a live CPU/RAM/process monitor, a persistent browser-local virtual file system, synchronization scenarios, and virtual-address/TLB translation. Inputs can be edited and each simulator displays its calculations and results. The shell never executes host commands or reads host files. The monitor reads the machine running the Flask server and requires `psutil` (included in `requirements.txt`); it is disabled in public demo mode.
+
+Run the app locally with the instructions above, then select **OS Lab**. The file-system simulator saves its virtual files in browser local storage. The process monitor is a read-only snapshot of the server machine, not a remote visitor’s device.
+
 ## The four added ideas, and how they actually did
 
 You asked for something that has not been made before. I looked: **I cannot honestly claim that.** Related work exists for each idea (next section). What follows is what each idea does on this project's own data, including where it does not help.

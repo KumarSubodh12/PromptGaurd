@@ -1,0 +1,11 @@
+{% extends "app_base.html" %}
+{% block content %}
+<div class="page-head os-head"><div><p class="os-kicker">INTERACTIVE OPERATING SYSTEMS LAB</p><h1>OSXplore</h1><p>See how an operating system schedules work, maps memory, and manages resources. Change the inputs and run each model.</p></div><span class="pill" data-band="Low">10 hands-on simulators</span></div>
+<div class="os-layout"><aside class="os-modules panel"><h2>Explore a system</h2><div id="os-module-list" class="os-module-list" role="tablist" aria-label="OS simulators"></div><div class="os-note"><b>Learning mode</b><p>Every simulation is isolated from your computer. The shell and file system use a virtual sandbox.</p></div></aside>
+<section class="os-workspace"><div class="panel os-intro"><div class="os-module-icon" id="os-icon">01</div><div><div class="os-kicker" id="os-category">PROCESS MANAGEMENT</div><h2 id="os-title">CPU Scheduling</h2><p id="os-description">Compare classic scheduling strategies.</p></div><span class="os-live"><i></i> READY TO SIMULATE</span></div>
+<div class="os-controls panel"><div class="os-control-head"><div><h3>Configure simulation</h3><p>Adjust the scenario, then run it to see the result.</p></div><div class="row"><button class="btn btn-ghost btn-sm" id="os-reset">Reset example</button><button class="btn btn-primary" id="os-run">Run simulation <span aria-hidden="true">→</span></button></div></div><div id="os-inputs" class="os-inputs"></div></div>
+<div id="os-output" class="panel os-output" aria-live="polite"><div class="os-empty"><div>⌁</div><h3>Your simulation will appear here</h3><p>Run the example or change an input to explore what happens.</p></div></div>
+<div class="os-concept panel"><span>THE IDEA</span><p id="os-concept">An operating system decides which process gets the CPU and when.</p></div>
+</section></div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/os_lab.js') }}"></script>{% endblock %}
